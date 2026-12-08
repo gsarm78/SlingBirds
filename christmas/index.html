@@ -416,8 +416,8 @@
 
     .level-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(105px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(4, minmax(92px, 1fr));
+      gap: 9px;
       margin: 8px 0 14px;
     }
 
@@ -425,7 +425,7 @@
       background: linear-gradient(180deg, #5cc5ff 0%, #1d86e0 100%);
       border: 3px solid #fff;
       border-radius: 16px;
-      padding: 9px 7px 7px;
+      padding: 8px 6px 6px;
       cursor: pointer;
       color: #fff;
       box-shadow: 0 4px 0 #0c4d8a, 0 7px 14px rgba(0,0,0,0.26);
@@ -438,6 +438,10 @@
     .level-tile.canyon {
       background: linear-gradient(180deg, #ffae52 0%, #d95b16 100%);
       box-shadow: 0 4px 0 #823007, 0 7px 14px rgba(0,0,0,0.26);
+    }
+    .level-tile.citadel {
+      background: linear-gradient(180deg, #ff5e62 0%, #b8142c 100%);
+      box-shadow: 0 4px 0 #660716, 0 7px 14px rgba(0,0,0,0.26);
     }
     .level-tile.golden {
       background: linear-gradient(180deg, #9d7bff 0%, #4c23a8 100%);
@@ -922,9 +926,11 @@
     <div class="modal-card">
       <h2 class="modal-title">Select Level</h2>
       <div class="world-tabs" id="worldTabs">
-        <button class="world-tab active" data-world="0">❄️ World 1 · North Pole</button>
-        <button class="world-tab" data-world="1">🎅 World 2 · Workshop</button>
-        <button class="world-tab golden" data-world="2" id="tabGolden">🎁 Golden Star</button>
+        <button class="world-tab active" data-world="0">❄️ W1 · North Pole</button>
+        <button class="world-tab" data-world="1">🎅 W2 · Workshop</button>
+        <button class="world-tab" data-world="2">🌌 W3 · Aurora</button>
+        <button class="world-tab" data-world="3">🏰 W4 · Royal Keep</button>
+        <button class="world-tab golden" data-world="4" id="tabGolden">🎁 Golden</button>
       </div>
       <div class="level-grid" id="levelGrid"></div>
       <div class="modal-actions">
@@ -2017,16 +2023,43 @@
         blockSpec(1450, 352, 160, 22, 'stone'), pigSpec(1450, 256, 'king')
       ]
     },
+    // Level 7 (W1) — Glass Pyramid
+    {
+      world: 0, theme: 'meadow', name: 'Glass Pyramid',
+      stars: [28000, 40000, 52000], birds: ['blue', 'yellow', 'blue', 'red'],
+      build: () => [
+        blockSpec(1180, 0, 18, 92, 'glass'), blockSpec(1300, 0, 18, 92, 'glass'),
+        blockSpec(1420, 0, 18, 92, 'glass'), blockSpec(1540, 0, 18, 92, 'glass'),
+        blockSpec(1240, 92, 142, 18, 'wood'), blockSpec(1480, 92, 142, 18, 'wood'),
+        blockSpec(1360, 92, 100, 18, 'glass'),
+        pigSpec(1240, 0, 'small'), blockSpec(1360, 0, 44, 44, 'tnt'), pigSpec(1480, 0, 'small'),
+        blockSpec(1260, 110, 18, 86, 'glass'), blockSpec(1460, 110, 18, 86, 'glass'),
+        blockSpec(1360, 196, 224, 18, 'glass'), pigSpec(1360, 110, 'medium'),
+        blockSpec(1315, 214, 18, 74, 'glass'), blockSpec(1405, 214, 18, 74, 'glass'),
+        blockSpec(1360, 288, 120, 18, 'wood'), pigSpec(1360, 214, 'small')
+      ]
+    },
+    // Level 8 (W1) — Hanging Orchard
+    {
+      world: 0, theme: 'meadow', name: 'Hanging Orchard',
+      stars: [30000, 44000, 56000], birds: ['blue', 'yellow', 'white', 'red'],
+      build: () => [
+        hangingSpec(1340, 395, blockSpec(1340, 265, 44, 44, 'tnt')),
+        hangingSpec(1580, 395, boulderSpec(1580, 275, 23)),
+        blockSpec(1240, 0, 22, 108, 'wood'), blockSpec(1440, 0, 22, 108, 'wood'),
+        blockSpec(1340, 108, 228, 20, 'wood'), pigSpec(1300, 0, 'medium'), pigSpec(1380, 0, 'small'),
+        blockSpec(1500, 0, 22, 108, 'stone'), blockSpec(1660, 0, 22, 108, 'stone'),
+        blockSpec(1580, 108, 188, 20, 'wood'), pigSpec(1580, 0, 'helmet')
+      ]
+    },
 
-    // --- WORLD 2: CANYON SUNSET (6..11) ---
+    // --- WORLD 2: CANYON SUNSET (8..15 -> Levels 9..16) ---
     {
       world: 1, theme: 'canyon', name: 'Boulder Ridge',
       stars: [26000, 38000, 50000], birds: ['red', 'yellow', 'blue', 'black'],
       build: () => [
-        // Elevated mesa with rolling boulder perched above pigs!
         platformSpec(1240, 0, 160, 140),
         boulderSpec(1285, 140, 26),
-        // Village below in canyon floor
         blockSpec(1420, 0, 20, 96, 'wood'), blockSpec(1530, 0, 20, 96, 'wood'),
         blockSpec(1475, 96, 140, 18, 'wood'), pigSpec(1475, 0, 'medium'),
         blockSpec(1590, 0, 44, 44, 'tnt'),
@@ -2038,7 +2071,6 @@
       world: 1, theme: 'canyon', name: 'Domino Mesa',
       stars: [28000, 42000, 54000], birds: ['yellow', 'red', 'white', 'blue'],
       build: () => [
-        // Tall domino pillars leading into TNT
         blockSpec(1160, 0, 22, 145, 'wood'),
         blockSpec(1250, 0, 22, 145, 'wood'),
         blockSpec(1340, 0, 22, 145, 'wood'),
@@ -2061,14 +2093,13 @@
         blockSpec(1555, 145, 22, 94, 'stone'), blockSpec(1685, 145, 22, 94, 'stone'),
         blockSpec(1620, 239, 164, 20, 'wood'), pigSpec(1620, 145, 'helmet'),
         blockSpec(1450, 0, 44, 44, 'tnt'), pigSpec(1450, 44, 'small'),
-        eggSpec(1765, 0) // Second Golden Egg!
+        eggSpec(1765, 0)
       ]
     },
     {
       world: 1, theme: 'canyon', name: 'Red Rock Arch',
       stars: [32000, 46000, 60000], birds: ['terence', 'green', 'yellow', 'black'],
       build: () => [
-        // Bouncy bumper trick-shot over the Red Rock Arch!
         bumperSpec(1060, 185, 28),
         blockSpec(1180, 0, 30, 130, 'stone'), blockSpec(1360, 0, 30, 130, 'stone'),
         blockSpec(1270, 130, 216, 24, 'stone'), pigSpec(1270, 0, 'helmet'),
@@ -2084,7 +2115,6 @@
       world: 1, theme: 'canyon', name: 'Portal Canyon',
       stars: [36000, 50000, 65000], birds: ['blue', 'white', 'black', 'yellow', 'green'],
       build: () => [
-        // Paired portals + sliceable hanging TNT!
         portalSpec(960, 290, '#4ce0ff'),
         portalSpec(1625, 345, '#ff80ff'),
         hangingSpec(1350, 405, blockSpec(1350, 250, 44, 44, 'tnt')),
@@ -2114,10 +2144,319 @@
         blockSpec(1510, 396, 140, 18, 'wood'), pigSpec(1510, 324, 'small')
       ]
     },
-
-    // --- SECRET LEVEL 13: GOLDEN EGG TWILIGHT CITADEL (index 12) ---
+    // Level 15 (W2) — Ricochet Gulch
     {
-      world: 2, theme: 'twilight', name: 'Golden Citadel',
+      world: 1, theme: 'canyon', name: 'Ricochet Gulch',
+      stars: [34000, 48000, 62000], birds: ['yellow', 'blue', 'green', 'black'],
+      build: () => [
+        bumperSpec(1090, 260, 28),
+        bumperSpec(1420, 310, 26),
+        blockSpec(1200, 0, 34, 150, 'stone'), blockSpec(1200, 150, 34, 90, 'stone'),
+        blockSpec(1310, 0, 20, 100, 'glass'), blockSpec(1450, 0, 20, 100, 'glass'),
+        blockSpec(1380, 100, 170, 18, 'wood'), pigSpec(1380, 0, 'helmet'),
+        blockSpec(1530, 0, 44, 44, 'tnt'),
+        blockSpec(1610, 0, 22, 105, 'wood'), blockSpec(1730, 0, 22, 105, 'wood'),
+        blockSpec(1670, 105, 150, 18, 'wood'), pigSpec(1670, 0, 'medium'),
+        pigSpec(1670, 123, 'small')
+      ]
+    },
+    // Level 16 (W2) — Canyon Avalanche
+    {
+      world: 1, theme: 'canyon', name: 'Canyon Avalanche',
+      stars: [40000, 56000, 72000], birds: ['terence', 'white', 'blue', 'black', 'yellow'],
+      build: () => [
+        platformSpec(1220, 0, 170, 175),
+        boulderSpec(1195, 175, 24), boulderSpec(1255, 175, 24),
+        platformSpec(1560, 0, 320, 54),
+        blockSpec(1440, 54, 24, 114, 'stone'), blockSpec(1560, 54, 22, 114, 'wood'),
+        blockSpec(1680, 54, 24, 114, 'stone'),
+        blockSpec(1500, 168, 150, 20, 'wood'), blockSpec(1620, 168, 150, 20, 'wood'),
+        pigSpec(1500, 54, 'helmet'), pigSpec(1620, 54, 'helmet'),
+        blockSpec(1485, 188, 18, 86, 'glass'), blockSpec(1635, 188, 18, 86, 'glass'),
+        blockSpec(1560, 274, 180, 20, 'stone'), pigSpec(1560, 188, 'king'),
+        blockSpec(1370, 0, 44, 44, 'tnt')
+      ]
+    },
+
+    // --- WORLD 3: TWILIGHT CASTLES (16..23 -> Levels 17..24) ---
+    {
+      world: 2, theme: 'twilight', name: 'Moonlit Gate',
+      stars: [34000, 48000, 62000], birds: ['black', 'yellow', 'blue', 'white'],
+      build: () => [
+        blockSpec(1190, 0, 28, 126, 'stone'), blockSpec(1350, 0, 28, 126, 'stone'),
+        blockSpec(1270, 126, 196, 22, 'stone'), pigSpec(1270, 0, 'helmet'),
+        blockSpec(1225, 148, 20, 90, 'glass'), blockSpec(1315, 148, 20, 90, 'glass'),
+        blockSpec(1270, 238, 128, 18, 'wood'), pigSpec(1270, 148, 'small'),
+        blockSpec(1440, 0, 44, 44, 'tnt'),
+        blockSpec(1530, 0, 26, 126, 'stone'), blockSpec(1690, 0, 26, 126, 'stone'),
+        blockSpec(1610, 126, 196, 22, 'stone'), pigSpec(1610, 0, 'helmet'),
+        blockSpec(1565, 148, 20, 90, 'wood'), blockSpec(1655, 148, 20, 90, 'wood'),
+        blockSpec(1610, 238, 128, 18, 'stone'), pigSpec(1610, 148, 'medium')
+      ]
+    },
+    {
+      world: 2, theme: 'twilight', name: 'Twin Pendulums',
+      stars: [36000, 50000, 65000], birds: ['blue', 'green', 'yellow', 'black'],
+      build: () => [
+        hangingSpec(1290, 430, boulderSpec(1290, 310, 25)),
+        hangingSpec(1590, 430, blockSpec(1590, 305, 44, 44, 'tnt')),
+        blockSpec(1200, 0, 24, 112, 'stone'), blockSpec(1380, 0, 24, 112, 'stone'),
+        blockSpec(1290, 112, 212, 20, 'wood'), pigSpec(1290, 0, 'helmet'),
+        blockSpec(1245, 132, 18, 78, 'glass'), blockSpec(1335, 132, 18, 78, 'glass'),
+        blockSpec(1290, 210, 124, 18, 'wood'), pigSpec(1290, 132, 'small'),
+        blockSpec(1500, 0, 24, 112, 'stone'), blockSpec(1680, 0, 24, 112, 'stone'),
+        blockSpec(1590, 112, 212, 20, 'stone'), pigSpec(1590, 0, 'helmet'),
+        pigSpec(1590, 132, 'medium')
+      ]
+    },
+    {
+      world: 2, theme: 'twilight', name: 'Warp Vault',
+      stars: [38000, 52000, 68000], birds: ['white', 'black', 'yellow', 'blue', 'green'],
+      build: () => [
+        portalSpec(920, 245, '#4ce0ff'),
+        portalSpec(1480, 320, '#ff80ff'),
+        // Massive front stone shield
+        blockSpec(1170, 0, 36, 150, 'stone'), blockSpec(1170, 150, 36, 130, 'stone'),
+        // Protected vault inside
+        blockSpec(1330, 0, 24, 116, 'stone'), blockSpec(1630, 0, 24, 116, 'stone'),
+        blockSpec(1480, 116, 330, 22, 'stone'),
+        pigSpec(1410, 0, 'helmet'), blockSpec(1480, 0, 44, 44, 'tnt'), pigSpec(1550, 0, 'helmet'),
+        blockSpec(1390, 138, 20, 88, 'glass'), blockSpec(1570, 138, 20, 88, 'glass'),
+        blockSpec(1480, 226, 210, 18, 'wood'), pigSpec(1480, 138, 'medium')
+      ]
+    },
+    {
+      world: 2, theme: 'twilight', name: 'Shadow Bastion',
+      stars: [40000, 55000, 70000], birds: ['green', 'terence', 'white', 'black'],
+      build: () => [
+        platformSpec(1360, 0, 220, 115),
+        blockSpec(1280, 115, 24, 110, 'stone'), blockSpec(1440, 115, 24, 110, 'stone'),
+        blockSpec(1360, 225, 194, 22, 'stone'), pigSpec(1360, 115, 'helmet'),
+        blockSpec(1320, 247, 18, 76, 'glass'), blockSpec(1400, 247, 18, 76, 'glass'),
+        blockSpec(1360, 323, 116, 18, 'wood'), pigSpec(1360, 247, 'small'),
+        blockSpec(1560, 0, 26, 120, 'wood'), blockSpec(1720, 0, 26, 120, 'wood'),
+        blockSpec(1640, 120, 196, 20, 'wood'),
+        blockSpec(1610, 0, 44, 44, 'tnt'), pigSpec(1670, 0, 'helmet'),
+        eggSpec(1810, 0) // Hidden Golden Egg #3!
+      ]
+    },
+    {
+      world: 2, theme: 'twilight', name: 'Pinball Spire',
+      stars: [38000, 54000, 70000], birds: ['yellow', 'blue', 'black', 'green', 'red'],
+      build: () => [
+        bumperSpec(1050, 165, 28),
+        bumperSpec(1280, 340, 26),
+        bumperSpec(1560, 340, 26),
+        blockSpec(1220, 0, 22, 108, 'wood'), blockSpec(1340, 0, 22, 108, 'wood'),
+        blockSpec(1280, 108, 150, 20, 'wood'), pigSpec(1280, 0, 'medium'),
+        blockSpec(1235, 128, 18, 86, 'glass'), blockSpec(1325, 128, 18, 86, 'glass'),
+        blockSpec(1280, 214, 120, 18, 'wood'), pigSpec(1280, 128, 'small'),
+        blockSpec(1420, 0, 44, 44, 'tnt'),
+        blockSpec(1500, 0, 24, 112, 'stone'), blockSpec(1640, 0, 24, 112, 'stone'),
+        blockSpec(1570, 112, 174, 20, 'stone'), pigSpec(1570, 0, 'helmet'),
+        pigSpec(1570, 132, 'medium')
+      ]
+    },
+    {
+      world: 2, theme: 'twilight', name: 'Shatter Bridge',
+      stars: [42000, 58000, 74000], birds: ['blue', 'white', 'terence', 'black', 'yellow'],
+      build: () => [
+        platformSpec(1210, 0, 140, 125),
+        platformSpec(1670, 0, 140, 125),
+        // Long suspended glass/wood bridge spanning between ledges
+        blockSpec(1365, 125, 185, 18, 'glass'),
+        blockSpec(1515, 125, 185, 18, 'glass'),
+        pigSpec(1365, 143, 'small'), blockSpec(1440, 143, 44, 44, 'tnt'), pigSpec(1515, 143, 'small'),
+        // Under-bridge defenders
+        pigSpec(1370, 0, 'helmet'), pigSpec(1510, 0, 'helmet'),
+        // Tower on right ledge
+        blockSpec(1620, 125, 22, 100, 'stone'), blockSpec(1720, 125, 22, 100, 'stone'),
+        blockSpec(1670, 225, 134, 20, 'stone'), pigSpec(1670, 125, 'helmet'),
+        boulderSpec(1210, 125, 24)
+      ]
+    },
+    {
+      world: 2, theme: 'twilight', name: 'Triple Decker',
+      stars: [44000, 60000, 76000], birds: ['terence', 'black', 'white', 'yellow', 'blue'],
+      build: () => [
+        blockSpec(1260, 0, 28, 116, 'stone'), blockSpec(1460, 0, 28, 116, 'stone'),
+        blockSpec(1660, 0, 28, 116, 'stone'),
+        blockSpec(1360, 116, 230, 22, 'stone'), blockSpec(1560, 116, 230, 22, 'stone'),
+        pigSpec(1360, 0, 'helmet'), pigSpec(1560, 0, 'helmet'),
+        blockSpec(1300, 138, 22, 98, 'wood'), blockSpec(1460, 138, 22, 98, 'wood'),
+        blockSpec(1620, 138, 22, 98, 'wood'),
+        blockSpec(1380, 236, 186, 20, 'wood'), blockSpec(1540, 236, 186, 20, 'wood'),
+        pigSpec(1380, 138, 'medium'), blockSpec(1540, 138, 44, 44, 'tnt'),
+        blockSpec(1390, 256, 20, 88, 'glass'), blockSpec(1530, 256, 20, 88, 'glass'),
+        blockSpec(1460, 344, 174, 20, 'stone'), pigSpec(1460, 256, 'king')
+      ]
+    },
+    {
+      world: 2, theme: 'twilight', name: 'Midnight Siege',
+      stars: [48000, 66000, 84000], birds: ['terence', 'white', 'green', 'black', 'blue', 'yellow'],
+      build: () => [
+        portalSpec(940, 315, '#4ce0ff'),
+        portalSpec(1640, 375, '#ff80ff'),
+        hangingSpec(1340, 440, blockSpec(1340, 315, 44, 44, 'tnt')),
+        blockSpec(1180, 0, 30, 135, 'stone'), blockSpec(1340, 0, 26, 135, 'stone'),
+        blockSpec(1500, 0, 26, 135, 'stone'), blockSpec(1660, 0, 30, 135, 'stone'),
+        blockSpec(1260, 135, 196, 22, 'stone'), blockSpec(1420, 135, 140, 22, 'wood'),
+        blockSpec(1580, 135, 196, 22, 'stone'),
+        pigSpec(1260, 0, 'helmet'), blockSpec(1420, 0, 44, 44, 'tnt'), pigSpec(1580, 0, 'helmet'),
+        blockSpec(1340, 157, 22, 98, 'wood'), blockSpec(1500, 157, 22, 98, 'wood'),
+        blockSpec(1420, 255, 196, 22, 'stone'), pigSpec(1420, 157, 'king'),
+        boulderSpec(1260, 157, 22), boulderSpec(1580, 157, 22)
+      ]
+    },
+
+    // --- WORLD 4: GRAND CITADEL (24..31 -> Levels 25..32) ---
+    {
+      world: 3, theme: 'canyon', name: 'Iron Ramparts',
+      stars: [44000, 60000, 76000], birds: ['terence', 'black', 'white', 'yellow', 'green'],
+      build: () => [
+        blockSpec(1160, 0, 34, 155, 'stone'),
+        blockSpec(1280, 0, 28, 126, 'stone'), blockSpec(1460, 0, 28, 126, 'stone'),
+        blockSpec(1370, 126, 214, 22, 'stone'), pigSpec(1370, 0, 'helmet'),
+        blockSpec(1370, 148, 44, 44, 'tnt'),
+        blockSpec(1560, 0, 28, 126, 'stone'), blockSpec(1740, 0, 28, 126, 'stone'),
+        blockSpec(1650, 126, 214, 22, 'stone'), pigSpec(1650, 0, 'helmet'),
+        blockSpec(1600, 148, 22, 92, 'wood'), blockSpec(1700, 148, 22, 92, 'wood'),
+        blockSpec(1650, 240, 136, 20, 'stone'), pigSpec(1650, 148, 'king')
+      ]
+    },
+    {
+      world: 3, theme: 'meadow', name: 'Skyward Pillars',
+      stars: [45000, 62000, 78000], birds: ['blue', 'white', 'green', 'black', 'yellow'],
+      build: () => [
+        platformSpec(1260, 0, 160, 145),
+        platformSpec(1520, 0, 160, 215),
+        platformSpec(1760, 0, 160, 120),
+        blockSpec(1210, 145, 20, 96, 'wood'), blockSpec(1310, 145, 20, 96, 'wood'),
+        blockSpec(1260, 241, 134, 18, 'wood'), pigSpec(1260, 145, 'helmet'),
+        blockSpec(1470, 215, 20, 96, 'glass'), blockSpec(1570, 215, 20, 96, 'glass'),
+        blockSpec(1520, 311, 134, 18, 'stone'), pigSpec(1520, 215, 'helmet'),
+        blockSpec(1710, 120, 22, 96, 'stone'), blockSpec(1810, 120, 22, 96, 'stone'),
+        blockSpec(1760, 216, 134, 18, 'wood'), pigSpec(1760, 120, 'medium'),
+        blockSpec(1390, 0, 44, 44, 'tnt'), pigSpec(1390, 44, 'small')
+      ]
+    },
+    {
+      world: 3, theme: 'twilight', name: 'Bumper Labyrinth',
+      stars: [46000, 64000, 80000], birds: ['yellow', 'blue', 'black', 'green', 'white'],
+      build: () => [
+        bumperSpec(1030, 220, 28),
+        bumperSpec(1340, 355, 28),
+        portalSpec(1140, 345, '#4ce0ff'),
+        portalSpec(1660, 365, '#ff80ff'),
+        blockSpec(1210, 0, 32, 160, 'stone'), blockSpec(1210, 160, 32, 110, 'stone'),
+        blockSpec(1330, 0, 24, 115, 'wood'), blockSpec(1490, 0, 24, 115, 'wood'),
+        blockSpec(1410, 115, 194, 20, 'stone'), pigSpec(1410, 0, 'helmet'),
+        blockSpec(1410, 135, 44, 44, 'tnt'),
+        blockSpec(1580, 0, 26, 120, 'stone'), blockSpec(1740, 0, 26, 120, 'stone'),
+        blockSpec(1660, 120, 196, 22, 'stone'), pigSpec(1660, 0, 'king')
+      ]
+    },
+    {
+      world: 3, theme: 'canyon', name: 'Powder Keg Valley',
+      stars: [48000, 66000, 84000], birds: ['blue', 'yellow', 'white', 'black', 'terence'],
+      build: () => [
+        hangingSpec(1270, 420, blockSpec(1270, 290, 44, 44, 'tnt')),
+        hangingSpec(1610, 420, blockSpec(1610, 290, 44, 44, 'tnt')),
+        blockSpec(1180, 0, 24, 118, 'stone'), blockSpec(1360, 0, 24, 118, 'stone'),
+        blockSpec(1270, 118, 212, 20, 'wood'), pigSpec(1270, 0, 'helmet'),
+        blockSpec(1440, 0, 44, 44, 'tnt'), blockSpec(1440, 44, 44, 44, 'tnt'),
+        blockSpec(1520, 0, 24, 118, 'stone'), blockSpec(1700, 0, 24, 118, 'stone'),
+        blockSpec(1610, 118, 212, 20, 'wood'), pigSpec(1610, 0, 'helmet'),
+        blockSpec(1565, 138, 18, 86, 'glass'), blockSpec(1655, 138, 18, 86, 'glass'),
+        blockSpec(1610, 224, 124, 18, 'stone'), pigSpec(1610, 138, 'medium'),
+        eggSpec(1815, 0) // Hidden Golden Egg #4!
+      ]
+    },
+    {
+      world: 3, theme: 'twilight', name: 'Twin Kings',
+      stars: [50000, 68000, 86000], birds: ['terence', 'black', 'white', 'green', 'yellow', 'blue'],
+      build: () => [
+        // Left Royal Tower
+        blockSpec(1200, 0, 28, 126, 'stone'), blockSpec(1380, 0, 28, 126, 'stone'),
+        blockSpec(1290, 126, 214, 22, 'stone'), pigSpec(1290, 0, 'king'),
+        blockSpec(1240, 148, 20, 90, 'wood'), blockSpec(1340, 148, 20, 90, 'wood'),
+        blockSpec(1290, 238, 134, 20, 'stone'), boulderSpec(1290, 258, 22),
+        // Center TNT Arsenal
+        blockSpec(1465, 0, 44, 44, 'tnt'),
+        // Right Royal Tower
+        blockSpec(1550, 0, 28, 126, 'stone'), blockSpec(1730, 0, 28, 126, 'stone'),
+        blockSpec(1640, 126, 214, 22, 'stone'), pigSpec(1640, 0, 'king'),
+        blockSpec(1590, 148, 20, 90, 'glass'), blockSpec(1690, 148, 20, 90, 'glass'),
+        blockSpec(1640, 238, 134, 20, 'stone'), boulderSpec(1640, 258, 22)
+      ]
+    },
+    {
+      world: 3, theme: 'canyon', name: 'Boulder Storm',
+      stars: [50000, 70000, 88000], birds: ['terence', 'blue', 'white', 'black', 'green', 'yellow'],
+      build: () => [
+        platformSpec(1190, 0, 150, 195),
+        boulderSpec(1190, 195, 26),
+        hangingSpec(1450, 465, boulderSpec(1450, 355, 25)),
+        hangingSpec(1680, 465, boulderSpec(1680, 355, 25)),
+        blockSpec(1350, 0, 26, 124, 'stone'), blockSpec(1550, 0, 26, 124, 'stone'),
+        blockSpec(1450, 124, 232, 22, 'stone'), pigSpec(1410, 0, 'helmet'), pigSpec(1490, 0, 'helmet'),
+        blockSpec(1450, 146, 44, 44, 'tnt'),
+        blockSpec(1600, 0, 26, 124, 'stone'), blockSpec(1760, 0, 26, 124, 'stone'),
+        blockSpec(1680, 124, 194, 22, 'stone'), pigSpec(1680, 0, 'king'),
+        blockSpec(1635, 146, 18, 84, 'glass'), blockSpec(1725, 146, 18, 84, 'glass'),
+        blockSpec(1680, 230, 126, 18, 'wood'), pigSpec(1680, 146, 'small')
+      ]
+    },
+    {
+      world: 3, theme: 'twilight', name: 'Royal Gauntlet',
+      stars: [54000, 74000, 92000], birds: ['terence', 'white', 'black', 'green', 'blue', 'yellow'],
+      build: () => [
+        portalSpec(930, 275, '#4ce0ff'),
+        portalSpec(1540, 395, '#ff80ff'),
+        bumperSpec(1110, 190, 26),
+        blockSpec(1220, 0, 30, 140, 'stone'), blockSpec(1380, 0, 28, 140, 'stone'),
+        blockSpec(1540, 0, 28, 140, 'stone'), blockSpec(1700, 0, 30, 140, 'stone'),
+        blockSpec(1300, 140, 194, 22, 'stone'), blockSpec(1460, 140, 140, 22, 'wood'),
+        blockSpec(1620, 140, 194, 22, 'stone'),
+        pigSpec(1300, 0, 'helmet'), blockSpec(1460, 0, 44, 44, 'tnt'), pigSpec(1620, 0, 'helmet'),
+        blockSpec(1265, 162, 22, 96, 'wood'), blockSpec(1415, 162, 22, 96, 'glass'),
+        blockSpec(1505, 162, 22, 96, 'glass'), blockSpec(1655, 162, 22, 96, 'wood'),
+        blockSpec(1340, 258, 180, 20, 'wood'), blockSpec(1580, 258, 180, 20, 'wood'),
+        pigSpec(1340, 162, 'medium'), pigSpec(1580, 162, 'medium'),
+        blockSpec(1400, 278, 22, 88, 'stone'), blockSpec(1520, 278, 22, 88, 'stone'),
+        blockSpec(1460, 366, 154, 22, 'stone'), pigSpec(1460, 278, 'king')
+      ]
+    },
+    // Level 32 (W4 Finale!) — Emperor's Grand Citadel
+    {
+      world: 3, theme: 'twilight', name: "Emperor's Citadel",
+      stars: [60000, 82000, 105000], birds: ['terence', 'white', 'black', 'green', 'blue', 'yellow', 'terence'],
+      build: () => [
+        platformSpec(1500, 0, 520, 68),
+        hangingSpec(1340, 480, blockSpec(1340, 365, 44, 44, 'tnt')),
+        hangingSpec(1660, 480, boulderSpec(1660, 370, 25)),
+        blockSpec(1160, 0, 32, 160, 'stone'), boulderSpec(1160, 160, 24),
+        // Ground tier of the grand citadel
+        blockSpec(1280, 68, 28, 126, 'stone'), blockSpec(1420, 68, 26, 126, 'stone'),
+        blockSpec(1580, 68, 26, 126, 'stone'), blockSpec(1720, 68, 28, 126, 'stone'),
+        blockSpec(1350, 194, 174, 22, 'stone'), blockSpec(1500, 194, 146, 22, 'wood'),
+        blockSpec(1650, 194, 174, 22, 'stone'),
+        pigSpec(1350, 68, 'helmet'), blockSpec(1500, 68, 44, 44, 'tnt'), pigSpec(1650, 68, 'helmet'),
+        // Second tier
+        blockSpec(1320, 216, 22, 98, 'wood'), blockSpec(1445, 216, 20, 98, 'glass'),
+        blockSpec(1555, 216, 20, 98, 'glass'), blockSpec(1680, 216, 22, 98, 'wood'),
+        blockSpec(1382, 314, 156, 20, 'wood'), blockSpec(1618, 314, 156, 20, 'wood'),
+        blockSpec(1500, 314, 120, 20, 'stone'),
+        pigSpec(1382, 216, 'helmet'), pigSpec(1618, 216, 'helmet'),
+        // Royal Crown Throne Room
+        blockSpec(1435, 334, 22, 96, 'stone'), blockSpec(1565, 334, 22, 96, 'stone'),
+        blockSpec(1500, 430, 168, 22, 'stone'), pigSpec(1500, 334, 'king')
+      ]
+    },
+
+    // --- SECRET LEVEL 33: GOLDEN EGG TWILIGHT CITADEL (index 32, world 4) ---
+    {
+      world: 4, theme: 'twilight', name: 'Golden Citadel',
       stars: [45000, 62000, 80000], birds: ['terence', 'white', 'green', 'blue', 'black', 'yellow'],
       build: () => [
         platformSpec(1480, 0, 440, 64),
@@ -3454,7 +3793,7 @@
           score: Math.max(prev.score, score),
           stars: Math.max(prev.stars, stars)
         };
-        if (currentLevelIdx < 11 && currentLevelIdx + 2 > saveData.unlocked) {
+        if (currentLevelIdx < 31 && currentLevelIdx + 2 > saveData.unlocked) {
           saveData.unlocked = currentLevelIdx + 2;
         }
         persistSave();
@@ -4612,12 +4951,12 @@
 
     LEVELS.forEach((lvl, idx) => {
       if (lvl.world !== selectedWorldTab) return;
-      const isGolden = lvl.world === 2;
+      const isGolden = lvl.world === 4;
       const unlocked = isGolden ? (saveData.goldenEggs > 0) : (idx + 1 <= saveData.unlocked);
       const rec = saveData.levels[idx] || { stars: 0, score: 0 };
       const tile = document.createElement('button');
       tile.className = 'level-tile'
-        + (lvl.world === 1 ? ' canyon' : lvl.world === 2 ? ' golden' : '')
+        + (lvl.world === 1 ? ' canyon' : lvl.world === 2 ? ' golden' : lvl.world === 3 ? ' citadel' : lvl.world === 4 ? ' golden' : '')
         + (unlocked ? '' : ' locked');
       tile.innerHTML = `
         <div class="level-num">${unlocked ? (isGolden ? '🥚' : idx + 1) : '🔒'}</div>
@@ -4657,7 +4996,7 @@
       }
     });
 
-    document.getElementById('btnResNext').style.display = (!isCustomLevel && !isDailyChallenge && won && currentLevelIdx + 1 < 12) ? 'inline-flex' : 'none';
+    document.getElementById('btnResNext').style.display = (!isCustomLevel && !isDailyChallenge && won && currentLevelIdx + 1 < 32) ? 'inline-flex' : 'none';
     document.getElementById('btnResEdit').style.display = isCustomLevel ? 'inline-flex' : 'none';
     hideAllOverlays();
     document.getElementById('resultModal').classList.add('active');
@@ -4728,7 +5067,7 @@
   });
 
   // Main buttons
-  document.getElementById('btnTitlePlay').addEventListener('click', () => { SFX.unlock(); loadLevel(Math.min(saveData.unlocked - 1, 11)); });
+  document.getElementById('btnTitlePlay').addEventListener('click', () => { SFX.unlock(); loadLevel(Math.min(saveData.unlocked - 1, 31)); });
   document.getElementById('btnTitleDaily').addEventListener('click', () => { SFX.unlock(); loadDailyChallenge(); });
   document.getElementById('btnLevelDaily').addEventListener('click', () => { SFX.unlock(); loadDailyChallenge(); });
   document.getElementById('btnTitleLevels').addEventListener('click', () => {
