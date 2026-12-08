@@ -646,6 +646,18 @@
     }
     #portraitOverlay h2 { margin: 0; font-size: 21px; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,0.35); }
     #portraitOverlay p { margin: 0; font-size: 14px; opacity: 0.9; max-width: 270px; line-height: 1.4; }
+    .portrait-credit {
+      position: absolute;
+      bottom: calc(18px + var(--sab));
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.78);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
 
     @media (orientation: portrait) and (max-width: 900px) {
       #portraitOverlay { display: flex; }
@@ -901,6 +913,7 @@
       <h2>Rotate to Landscape</h2>
       <p>Turn your iPhone or iPad sideways for the full slingshot view and ergonomic controls.</p>
     </div>
+    <div class="portrait-credit">Created by GS78</div>
   </div>
 
 <script>
