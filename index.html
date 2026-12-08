@@ -646,6 +646,23 @@
     }
     #portraitOverlay h2 { margin: 0; font-size: 21px; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,0.35); }
     #portraitOverlay p { margin: 0; font-size: 14px; opacity: 0.9; max-width: 270px; line-height: 1.4; }
+    .portrait-install-tip {
+      margin-top: 24px;
+      background: rgba(16, 26, 40, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      padding: 10px 16px;
+      max-width: 310px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #fff;
+      text-align: left;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 2;
+    }
     .portrait-credit {
       position: absolute;
       bottom: calc(18px + var(--sab));
@@ -912,6 +929,11 @@
       </svg>
       <h2>Rotate to Landscape</h2>
       <p>Turn your iPhone or iPad sideways for the full slingshot view and ergonomic controls.</p>
+      <div class="portrait-install-tip" id="portraitInstallTip">
+        <strong>Install Sling Birds:</strong> Tap <strong>Share</strong>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:15px;height:15px;vertical-align:-2px"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+        then <strong>Add to Home Screen</strong> for offline fullscreen play.
+      </div>
     </div>
     <div class="portrait-credit">Created by GS78</div>
   </div>
@@ -951,7 +973,30 @@
 
     const ua = navigator.userAgent || '';
     const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
     const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+
+    const pTip = document.getElementById('portraitInstallTip');
+    if (pTip) {
+      if (isStandalone) {
+        pTip.style.display = 'none';
+      } else if (isAndroid) {
+        pTip.innerHTML = '<strong>Install Sling Birds:</strong> Tap <strong>&#8942; Menu</strong> then <strong>Install app</strong> (or <strong>Add to Home screen</strong>) for offline fullscreen play.';
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      const deferredPrompt = e;
+      if (pTip && !isStandalone) {
+        pTip.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span><strong>Install Sling Birds</strong> for offline fullscreen play.</span><button id="btnAndroidInstall" style="border:2px solid #fff;border-radius:999px;background:linear-gradient(180deg,#7be84a,#259c11);color:#fff;font-weight:900;font-size:12px;padding:7px 14px;cursor:pointer;flex-shrink:0">Install</button></div>';
+        document.getElementById('btnAndroidInstall').addEventListener('click', () => {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(() => { pTip.style.display = 'none'; }).catch(() => {});
+        });
+      }
+    });
+
     const dismissed = localStorage.getItem('ab_ios_banner_dismissed') === '1';
     if (isIOS && !isStandalone && !dismissed) {
       const banner = document.getElementById('iosInstallBanner');

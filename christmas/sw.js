@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sling-birds-xmas-v3';
+const CACHE_NAME = 'sling-birds-xmas-v5';
 const ASSETS = ['./', './index.html', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
